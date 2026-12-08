@@ -7,6 +7,13 @@
 - Date range: 2009-12-01 07:45:00 to 2011-12-09 12:50:00
 - Invalid invoice dates after conversion: 0
 
+## Local Ingestion Check
+
+- Created `data/sample/online_retail_II_sample_1000.csv` from the first 1,000 source rows.
+- Loaded the sample into an in-memory SQLite table named `retail_raw`; all 1,000 rows were loaded.
+- SQLite column types: `TEXT` for Invoice, StockCode, Description, InvoiceDate, Customer ID, and Country; `INTEGER` for Quantity; `REAL` for Price.
+- This check confirms local CSV loading, row count, and inferred SQLite schema. It does not cover checksum-based reload behavior or Snowflake ingestion.
+
 ## Data Quality Findings
 
 | Check | Result |
